@@ -6,8 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#06080c">
 <title>看見你的聲音</title>
-  <script type="module" crossorigin src="./assets/index-Dmv67Sja.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dh-leOTr.css">
+<script>
+// 11/29 Karen 錄影：iOS 26 的 Safari（和 Chrome）網址列浮在網頁上，最下面一排被蓋住；手機回報的安全距離沒算到它 → 自己多留一段。
+// IG／FB／LINE／微信／Threads 裡面開的網頁，網址列在網頁外面，不用留。加到桌面的（standalone）也不用。
+(function () {
+  var ua = navigator.userAgent, ios = /iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!ios || navigator.standalone || /Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Barcelona|Threads|KAKAOTALK|WhatsApp/i.test(ua)) return;
+  var v = (ua.match(/Version\/(\d+)/) || [])[1], os = ua.match(/OS (\d+)_(\d+)/), osn = os ? +os[1] + os[2] / 100 : 0;
+  // iOS 26 起 Safari 的版本是 26，但系統版本被凍結在 18_6 → 用 Safari 版本判斷；其他瀏覽器（Chrome 等）用 18.6 以上判斷
+  if ((v && +v >= 26) || (!/Version\//.test(ua) && osn >= 18.06)) document.documentElement.classList.add('tb26');
+})();
+</script>
+  <script type="module" crossorigin src="./assets/index-C2V66ry3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Rty2vvsP.css">
 </head>
 <body>
 <div id="app">
