@@ -18,36 +18,44 @@
   if (v && +v >= 26 && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua)) document.documentElement.classList.add('tb26');
 })();
 </script>
-  <script type="module" crossorigin src="./assets/index-CymZpC3-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DdJILU8V.css">
+  <script type="module" crossorigin src="./assets/index-ureb8_Fc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C2vZ2H8o.css">
 </head>
 <body>
-<div id="app">
+<div id="app" class="sing">
   <header class="top glass" id="top">
     <span class="brand">看見你的聲音<i id="mic" class="mic" title="麥克風"></i></span>
-    <span class="unl" id="unl" aria-label="唱了幾次（唱 3 次就能看總結）"><i></i><i></i><i></i><em id="unlN">0/3 次</em></span>
+    <button class="sgchip" id="sgPick" type="button" aria-label="換一首歌"><span class="sgc-t"><b id="sgTitle">選一首歌</b><small id="sgSub"></small></span><i class="chev" aria-hidden="true"></i></button>
     <button class="tbtn" id="howBtn" type="button" aria-label="玩法小提示">小提示</button>
+    <span class="unl" id="unl" hidden><i></i><i></i><i></i><em id="unlN">0/3 次</em></span>
   </header>
+  <section id="media">
+    <div class="sg-vid" id="sgVid"><div id="sgYT"></div><div class="sg-vcov" id="sgVcov"></div><p class="sg-vmsg" id="sgVmsg"></p></div>
+  </section>
   <section id="stage">
     <canvas id="gl" aria-label="3D 頭像，可以用手指滑動轉動"></canvas>
     <div id="labels" hidden></div>
     <div id="swipe" class="swipe"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24M8 20l5-5M8 20l5 5M32 20l-5-5M32 20l-5 5M20 8v24M20 8l-5 5M20 8l5 5M20 32l-5-5M20 32l5-5"/></svg><span>轉頭像</span></div>
     <button class="reset" id="resetCam" type="button">↺ 轉回側面</button>
-    <figure id="lxBox"><canvas id="lx"></canvas><figcaption id="lxCap">聲帶示意（慢動作）</figcaption></figure>
-  </section>
-  <section id="now"><span class="newb" id="newB">新解鎖！</span>
-    <div class="type"><b id="tName">等你出聲</b><small id="tPlain">對著手機唱一聲「啊～」就開始</small></div>
-    <div class="note"><b id="nName">—</b><small id="nHz"></small></div>
+    <figure id="lxBox"><canvas id="lx"></canvas><figcaption id="lxCap">喉嚨肌肉示意（推算）</figcaption></figure>
   </section>
   <div id="tip" class="tip"></div>
   <section id="meter" aria-label="聲音類型刻度">
     <div class="m-bar"><div class="z" style="--c:#ff4f7b">真音</div><div class="z" style="--c:#ffad4a">強混</div><div class="z" style="--c:#3ddbc9">平衡混</div><div class="z" style="--c:#5fa8ff">弱混</div><div class="z" style="--c:#8a86ff">頭聲</div><div class="z" style="--c:#e38bf5">假音</div><i class="m-dot"></i></div>
     <div class="m-ends"><span>← 厚、像講話</span><span>輕、薄 →</span></div>
   </section>
-  <section id="pitch"><div class="lt"><b>音高線</b><span class="hl">↑ 越上面越高</span></div><canvas></canvas></section>
-  <section id="spec"><div class="lt" id="specT" role="button" tabindex="0" aria-expanded="true"><b>聲音圖</b><span class="hl">越亮＝聲音越強</span><span class="hl2">點開看</span><i class="chev" aria-hidden="true"></i></div><canvas></canvas></section>
+  <section id="pitch"><canvas id="pvc" hidden></canvas>
+    <div class="sg-lane"><canvas id="sgLane" aria-label="原唱的音高（灰色條）和你唱的線（顏色＝聲音類型）"></canvas><div class="sg-count" id="sgCount" aria-live="polite"></div><div class="sg-intro" id="sgIntro" hidden></div>
+    <section id="now"><span class="newb" id="newB">新解鎖！</span>
+        <div class="type"><b id="tName">等你出聲</b><small id="tPlain">唱的時候會顯示你用的聲音</small></div>
+        <div class="note"><b id="nName">—</b><small id="nHz"></small></div>
+      </section></div>
+    <div class="sg-now"><div class="sg-prog"><i id="sgProg"></i></div><p id="sgHint"></p></div>
+  </section>
+  <section id="spec" hidden><div class="lt" id="specT"><b>聲音圖</b></div><canvas></canvas></section>
   <footer id="dock" class="glass">
-    <div class="dk"><button class="btn2" id="songBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>唱一首歌</button><button class="btn" id="sumBtn" type="button" disabled>唱 3 次看總結</button></div>
+    <div class="sg-dock" id="sgDock"></div>
+    <div class="dk" hidden><button class="btn2" id="songBtn" type="button">唱一首歌</button><button class="btn" id="sumBtn" type="button" disabled>唱 3 次看總結</button></div>
   </footer>
 </div>
 <div id="sheet" class="sheet"></div>
