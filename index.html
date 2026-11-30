@@ -13,12 +13,13 @@
   var ua = navigator.userAgent, ios = /iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (!ios || navigator.standalone || /Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Barcelona|Threads|KAKAOTALK|WhatsApp/i.test(ua)) return;
   var v = (ua.match(/Version\/(\d+)/) || [])[1], os = ua.match(/OS (\d+)_(\d+)/), osn = os ? +os[1] + os[2] / 100 : 0;
-  // iOS 26 起 Safari 的版本是 26，但系統版本被凍結在 18_6 → 用 Safari 版本判斷；其他瀏覽器（Chrome 等）用 18.6 以上判斷
-  if ((v && +v >= 26) || (!/Version\//.test(ua) && osn >= 18.06)) document.documentElement.classList.add('tb26');
+  // iOS 26 起 Safari 的版本是 26，但系統版本被凍結在 18_6 → 用 Safari 版本判斷
+  // 11/30 Karen 實測：Chrome 顯示完整、只有 Safari 被擋 → 只對 Safari 26 以上（Chrome／Firefox／Edge 在 iPhone 上的身分是 CriOS／FxiOS／EdgiOS）
+  if (v && +v >= 26 && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua)) document.documentElement.classList.add('tb26');
 })();
 </script>
-  <script type="module" crossorigin src="./assets/index-H8-ENqkB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Rty2vvsP.css">
+  <script type="module" crossorigin src="./assets/index-CymZpC3-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DdJILU8V.css">
 </head>
 <body>
 <div id="app">
