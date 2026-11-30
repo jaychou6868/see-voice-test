@@ -15,10 +15,17 @@
   var v = (ua.match(/Version\/(\d+)/) || [])[1], os = ua.match(/OS (\d+)_(\d+)/), osn = os ? +os[1] + os[2] / 100 : 0;
   // iOS 26 起 Safari 的版本是 26，但系統版本被凍結在 18_6 → 用 Safari 版本判斷
   // 11/30 Karen 實測：Chrome 顯示完整、只有 Safari 被擋 → 只對 Safari 26 以上（Chrome／Firefox／Edge 在 iPhone 上的身分是 CriOS／FxiOS／EdgiOS）
-  if (v && +v >= 26 && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua)) document.documentElement.classList.add('tb26');
+  if (!(v && +v >= 26 && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua))) return;
+  // 11/30 下午 Karen 截圖：同一支 Safari 26，有時工具列浮在網頁上面（要讓開），有時網頁只到工具列上緣（不用讓，讓了整個畫面往上縮、下面空一大塊）
+  // → 看網頁實際有多高：網頁底部延伸到螢幕最下面（螢幕高 − 網頁高 只剩上面狀態列那一點）才代表工具列蓋在網頁上，才讓開
+  var de = document.documentElement, fit = function () {
+    var sh = Math.max(screen.height, screen.width) , portrait = innerHeight > innerWidth, hid = (portrait ? sh : Math.min(screen.height, screen.width)) - innerHeight;
+    de.classList.toggle('tb26', hid < 110);
+  };
+  fit(); addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 })();
 </script>
-  <script type="module" crossorigin src="./assets/index-ureb8_Fc.js"></script>
+  <script type="module" crossorigin src="./assets/index-DL3yi3I_.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-C2vZ2H8o.css">
 </head>
 <body>
