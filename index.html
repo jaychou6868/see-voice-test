@@ -25,8 +25,8 @@
   fit(); addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 })();
 </script>
-  <script type="module" crossorigin src="./assets/index-DL3yi3I_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C2vZ2H8o.css">
+  <script type="module" crossorigin src="./assets/index-CrC2fXI9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D0UHHyg6.css">
 </head>
 <body>
 <div id="app" class="sing">
@@ -42,11 +42,26 @@
   <section id="stage">
     <canvas id="gl" aria-label="3D 頭像，可以用手指滑動轉動"></canvas>
     <div id="labels" hidden></div>
-    <div id="swipe" class="swipe"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24M8 20l5-5M8 20l5 5M32 20l-5-5M32 20l-5 5M20 8v24M20 8l-5 5M20 8l5 5M20 32l-5-5M20 32l5-5"/></svg><span>轉頭像</span></div>
-    <button class="reset" id="resetCam" type="button">↺ 轉回側面</button>
-    <figure id="lxBox"><canvas id="lx"></canvas><figcaption id="lxCap">喉嚨肌肉示意（推算）</figcaption></figure>
+    <div id="swipe" class="swipe"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24M8 20l5-5M8 20l5 5M32 20l-5-5M32 20l-5 5M20 8v24M20 8l-5 5M20 8l5 5M20 32l-5-5M20 32l5-5"/></svg><span>用手指拖，可以轉</span></div>
+    <button class="reset" id="resetCam" type="button">↺ 擺回原本的角度</button>
+    <figure id="lxBox" role="button" tabindex="0" aria-label="放大看喉嚨肌肉的名稱"><canvas id="lx"></canvas><span class="lxtap" aria-hidden="true">點我放大</span><figcaption id="lxCap">喉嚨肌肉示意（推算）</figcaption></figure>
   </section>
   <div id="tip" class="tip"></div>
+  <div id="lxBig" class="lxbig" hidden role="dialog" aria-modal="true" aria-labelledby="lxBigT">
+    <div class="lxb-card">
+      <div class="lxb-head"><b id="lxBigT">喉嚨裡的肌肉（從上往下看）</b><button class="lxb-x" id="lxClose" type="button">關閉</button></div>
+      <canvas id="lxL" aria-label="喉嚨肌肉放大圖，黃框＝現在正在出力的肌肉"></canvas>
+      <p class="lxb-now" id="lxNow"></p>
+      <ul class="lxb-list">
+        <li data-k="TA"><b>甲杓肌</b>在聲帶裡面。出力時聲帶變厚，聲音比較像講話（真音）。</li>
+        <li data-k="CT"><b>環甲肌</b>把聲帶往前拉長、變薄。唱越高，它越出力。</li>
+        <li data-k="LCA"><b>環杓側肌</b>把兩條聲帶往中間合起來，才發得出聲音。</li>
+        <li data-k="IA"><b>杓間肌</b>關住聲帶後面那條縫；沒關緊，聲音就會漏氣。</li>
+        <li data-k="PCA"><b>環杓後肌</b>把聲帶打開，讓你吸氣。</li>
+      </ul>
+      <p class="lxb-fine">黃框＝現在正在出力的那條。這是從你的聲音推算出來的示意圖，不是真的拍到你的喉嚨。</p>
+    </div>
+  </div>
   <section id="meter" aria-label="聲音類型刻度">
     <div class="m-bar"><div class="z" style="--c:#ff4f7b">真音</div><div class="z" style="--c:#ffad4a">強混</div><div class="z" style="--c:#3ddbc9">平衡混</div><div class="z" style="--c:#5fa8ff">弱混</div><div class="z" style="--c:#8a86ff">頭聲</div><div class="z" style="--c:#e38bf5">假音</div><i class="m-dot"></i></div>
     <div class="m-ends"><span>← 厚、像講話</span><span>輕、薄 →</span></div>
