@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#06080c">
 <title>看見你的聲音</title>
 <script>
+// 12/5：網址少了結尾斜線（app.thisissingple.com/lp/see-voice）時，圖片、程式的相對路徑會錯 → 先補斜線
+if (/\/(lp\/see-voice|see-voice-live|see-voice-test)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+</script>
+<script>
 // 11/29 Karen 錄影：iOS 26 的 Safari（和 Chrome）網址列浮在網頁上，最下面一排被蓋住；手機回報的安全距離沒算到它 → 自己多留一段。
 // IG／FB／LINE／微信／Threads 裡面開的網頁，網址列在網頁外面，不用留。加到桌面的（standalone）也不用。
 (function () {
@@ -26,8 +30,8 @@
   fit(); addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 })();
 </script>
-  <script type="module" crossorigin src="./assets/index-D29BODX_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CazDVXTt.css">
+  <script type="module" crossorigin src="./assets/index-BAjjlkxq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BLNPeylV.css">
 </head>
 <body>
 <div id="rotate" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>把手機轉直來用</b><span>直的畫面才放得下歌詞、喉嚨的圖和唱歌的線</span></div>
